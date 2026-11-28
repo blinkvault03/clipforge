@@ -52,55 +52,116 @@ main>section{margin-bottom:16px}
  .cf-nav{padding:12px}.split{grid-template-columns:1fr}
 }
 @media(max-width:520px){header .tag:last-child{display:none}.dash-grid{grid-template-columns:1fr 1fr}.cue{grid-template-columns:1fr}.cue small{padding-top:0}}
+
+/* ===== V6.5.1: home, workspaces, assistant ===== */
+[hidden]{display:none!important}
+#studio>section{margin-bottom:16px}
+.cf-sub{display:flex;flex-direction:column;gap:2px;margin:2px 0 8px 15px;padding-left:9px;border-left:1px solid #2c3f5d}
+.cf-nav.sub{padding:7px 9px;font-size:11.5px}
+.cf-nav.open{background:#162338;border-color:#2c3f5d;color:#fff}.cf-nav.open span.ic{color:#a99aff}
+.ws-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#12263a,#1a1f3a);border:1px solid #2d4766;border-radius:14px;padding:14px 16px}
+.ws-banner b{display:block;font-size:15px}.ws-banner span{color:var(--muted);font-size:12px}
+.assistant{margin-top:20px;border:1px solid #2d4766;background:#0a1423;border-radius:16px;padding:14px}
+.assistant h2{margin:0 0 4px}
+.chat-log{height:min(340px,52vh);overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:10px 2px;margin-top:6px}
+.msg{display:flex}.msg.user{justify-content:flex-end}
+.bubble{max-width:90%;padding:9px 12px;border-radius:14px;font-size:13px;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+.msg.bot .bubble{background:#162338;border:1px solid #2a3f5e}
+.msg.user .bubble{background:linear-gradient(135deg,#1b8f7e,#5a4fc4);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.sugg{padding:6px 10px;font-size:11px;border-radius:20px;background:#1b2a40;color:#cfe0f7;border:1px solid #344966}
+.chat-row{display:flex;gap:8px}.chat-row input{flex:1;min-width:0}
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.flow-card{background:#0a1423;border:1px solid #263751;border-radius:14px;padding:14px}
+.flow-card>b{font-size:14px}.flow-card>b small{color:var(--muted);font-weight:500;margin-left:6px}
+.flow{margin:10px 0 0;padding-left:20px;display:grid;gap:8px;font-size:12.5px;color:#c6d3e7}
+.flow li b{display:block;color:#fff;font-size:12.5px}
+.toast{position:fixed;z-index:30;left:50%;bottom:20px;transform:translateX(-50%);max-width:min(92vw,520px);background:#1b2a40;border:1px solid #4a6285;color:#fff;padding:10px 14px;border-radius:12px;font-size:12.5px;box-shadow:0 12px 40px #000a}
+@media(max-width:850px){.flow-grid{grid-template-columns:1fr}.ws-banner{flex-wrap:wrap}}
 </style></head>
 <body>
 <header><div class="brand"><div class="logo">▶</div>ClipForge <span class="tag">V6.5 · NATIVE ENGINE</span></div><span class="tag">LOCAL-FIRST · CAMPAIGN READY</span></header>
 <button class="cf-menu-toggle" id="cfMenuToggle" aria-label="Toggle navigation" aria-controls="cfSidebar" aria-expanded="false">☰</button>
 <div class="cf-backdrop" id="cfBackdrop"></div>
-
 <nav class="cf-sidebar" id="cfSidebar" aria-label="ClipForge navigation">
   <div class="cf-side-brand"><span class="cf-side-logo">▶</span><span><b>CLIPFORGE</b><small>CREATOR STUDIO</small></span></div>
-  <div class="cf-nav-label">WORKSPACE</div>
-  <a class="cf-nav active" href="#dashboard"><span class="ic">▦</span><span class="nm">Dashboard</span></a>
-  <a class="cf-nav" href="#sourcePanel"><span class="ic">▣</span><span class="nm">Video Source / Import</span></a>
-  <a class="cf-nav" href="#analysisPanel"><span class="ic">✦</span><span class="nm">AI Analysis</span></a>
-  <a class="cf-nav" href="#reviewPanel"><span class="ic">★</span><span class="nm">Clip Review</span></a>
-  <a class="cf-nav" href="#trimPanel"><span class="ic">✂</span><span class="nm">Clip Editor / Trimming</span></a>
-  <a class="cf-nav" href="#captionsPanel"><span class="ic">▤</span><span class="nm">Captions</span></a>
+  <div class="cf-nav-label">START</div>
+  <a class="cf-nav" id="navHome" href="#home"><span class="ic">⌂</span><span class="nm">Home</span></a>
+  <div class="cf-nav-label">GENERAL USE</div>
+  <button class="cf-nav" id="navQuick" type="button"><span class="ic">✂</span><span class="nm">Quick Clip</span></button>
+  <div class="cf-sub" id="cfQuickSub"></div>
   <div class="cf-nav-label"><span>CAMPAIGNS</span><button class="cf-add ghost" id="cfNewCampaign" type="button" title="Add a new campaign">+ New</button></div>
   <div id="cfCampaignNav" aria-label="Your campaigns"></div>
-  <a class="cf-nav" href="#campaignPanel"><span class="ic">◈</span><span class="nm">Campaign Brief</span></a>
-  <div class="cf-nav-label">PUBLISH</div>
-  <a class="cf-nav" href="#rightsPanel"><span class="ic">✓</span><span class="nm">Rights &amp; Permissions</span></a>
-  <a class="cf-nav" href="#exportPanel"><span class="ic">⇩</span><span class="nm">Export</span></a>
-  <a class="cf-nav" href="#publishPanel"><span class="ic">➤</span><span class="nm">Post Clips</span></a>
   <div class="cf-nav-label">ACCOUNTS &amp; TOOLS</div>
-  <a class="cf-nav" href="#channelsPanel"><span class="ic">◎</span><span class="nm">Connected Channels</span></a>
-  <a class="cf-nav" href="#settingsPanel"><span class="ic">⚙</span><span class="nm">Settings</span></a>
+  <a class="cf-nav" id="navChannels" href="#channelsPanel"><span class="ic">◎</span><span class="nm">Connected Channels</span></a>
+  <a class="cf-nav" id="navSettings" href="#settingsPanel"><span class="ic">⚙</span><span class="nm">Settings</span></a>
   <div class="cf-side-foot"><span class="cf-online-dot"></span> Local workspace ready</div>
 </nav>
-
 <main>
-<section id="dashboard" class="panel">
+<section id="home" class="panel">
   <div class="eyebrow">Creator clipping studio</div>
   <h1 style="font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-1.2px;margin:7px 0">Find the moment.<br><span style="background:linear-gradient(90deg,var(--mint),var(--violet));background-clip:text;-webkit-background-clip:text;color:transparent">Make it a clip.</span></h1>
-  <p class="muted" style="margin:0;max-width:720px">Upload a recording, paste a YouTube/Twitch/Vimeo link to preview it, or record an authorised live stream. ClipForge transcribes it on your device, finds viral moments, burns in captions, applies your campaign rules and exports 480p / 720p / 1080p MP4s.</p>
-  <div class="dash-grid">
-    <div class="metric"><b id="dashClips">0</b><span>Clips found</span></div>
-    <div class="metric"><b id="dashCampaign">None</b><span>Active campaign</span></div>
-    <div class="metric"><b id="dashQuality">1080p</b><span>Export quality</span></div>
-    <div class="metric"><b id="dashRights">Not checked</b><span>Rights check</span></div>
+  <p class="muted" style="margin:0;max-width:720px">Turn long videos and stream recordings into short, captioned clips. Everything runs on your device: no account, no upload to a server. Use <b>Quick Clip</b> for everyday clipping, or open a <b>Campaign</b> when a brand or client has rules to follow.</p>
+  <div class="actions"><button id="homeQuick">✂ Start Quick Clip</button><button id="homeCampaign" class="ghost">◆ New campaign</button></div>
+
+  <div class="assistant" id="assistant">
+    <h2>ClipForge Assistant</h2>
+    <div class="small">Type what you want in plain words and I’ll operate the website for you. I run on your device (no cloud AI, nothing is sent anywhere).</div>
+    <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="Assistant conversation"></div>
+    <div class="chips" id="chatChips"></div>
+    <div class="chat-row"><input id="chatInput" type="text" autocomplete="off" maxlength="400" placeholder="e.g. upload video, find 5 clips, export the best one at 720p" aria-label="Type a command"><button id="chatSend">Send</button></div>
   </div>
-  <div class="steps">
-    <a class="step" href="#sourcePanel"><b>1 · Add video</b><small>Upload, link, HLS or live capture</small></a>
-    <a class="step" href="#analysisPanel"><b>2 · Analyse</b><small>Transcribe + find viral moments</small></a>
-    <a class="step" href="#reviewPanel"><b>3 · Review &amp; trim</b><small>Pick, edit, caption</small></a>
-    <a class="step" href="#campaignPanel"><b>4 · Campaign</b><small>Rules, brand, hashtags</small></a>
-    <a class="step" href="#exportPanel"><b>5 · Export &amp; post</b><small>MP4 or straight to YouTube</small></a>
+
+  <h2 style="margin-top:22px">How ClipForge works</h2>
+  <div class="flow-grid">
+    <div class="flow-card"><b>✂ Quick Clip <small>general use</small></b>
+      <ol class="flow">
+        <li><b>Import</b> Upload any video, paste a link, import an HLS stream or record a live stream.</li>
+        <li><b>AI analysis</b> Whisper transcribes on your device and ranks the most viral moments.</li>
+        <li><b>Review &amp; trim</b> Pick a clip, adjust start/end, add a hook title.</li>
+        <li><b>Captions</b> Edit the text, choose size and position, embed them in the video.</li>
+        <li><b>Export</b> 480p, 720p or 1080p MP4 in 9:16, 1:1 or 16:9.</li>
+        <li><b>Post</b> Upload to YouTube, share from your phone, or open TikTok / Instagram / X.</li>
+      </ol></div>
+    <div class="flow-card"><b>◆ Campaigns <small>brand &amp; client work</small></b>
+      <ol class="flow">
+        <li><b>Create</b> Press “+ New” under Campaigns in the sidebar. Each campaign opens only when you press it.</li>
+        <li><b>Brief &amp; rules</b> Paste the brief: clip length, hashtags, banned terms, platform, logo.</li>
+        <li><b>Import &amp; analyse</b> Same tools as Quick Clip, with the campaign’s length applied.</li>
+        <li><b>Review</b> Every clip is checked against the rules before export.</li>
+        <li><b>Rights</b> Record verified permission, allowed platforms and monetisation.</li>
+        <li><b>Export &amp; post</b> Branded clips with the logo and the campaign caption.</li>
+      </ol></div>
+  </div>
+  <div class="tabs-note">Each campaign keeps its own video, clips and settings while this page is open. Quick Clip never applies campaign rules.</div>
+
+  <h2 style="margin-top:22px">Right now</h2>
+  <div class="dash-grid">
+    <div class="metric"><b id="dashWorkspace">Quick Clip</b><span>Workspace</span></div>
+    <div class="metric"><b id="dashVideo">None</b><span>Video loaded</span></div>
+    <div class="metric"><b id="dashClips">0</b><span>Clips found</span></div>
+    <div class="metric"><b id="dashQuality">1080p</b><span>Export quality</span></div>
   </div>
 </section>
-
-<section class="panel" id="sourcePanel"><h2>① Video source / import</h2>
+<div id="studio" hidden>
+<section class="ws-banner" id="wsBanner"><div><b id="wsTitle">Quick Clip · general use</b><span id="wsHint"></span></div><button id="wsHome" class="ghost" type="button">⌂ Home</button></section>
+<section class="panel" id="campaignPanel"><h2>Campaign brief &amp; rules</h2>
+  <p class="muted" style="font-size:12px;margin:-5px 0 9px">These rules apply only inside this campaign. Paste the brief once and ClipForge enforces clip length, hashtags, banned terms, platform and logo on every clip you make here.</p>
+  <div class="field" style="margin-top:10px"><label for="campaignName">Campaign name</label><input id="campaignName" maxlength="80" placeholder="e.g. Brand X summer launch"></div>
+  <div class="field" style="margin-top:10px"><label for="campaignBrief">Paste campaign instructions</label><textarea id="campaignBrief" rows="7" placeholder="Paste the full brief: allowed source, clip duration, platforms, logo, captions, hashtags, prohibited content, music rules, deadlines…"></textarea></div>
+  <div class="actions"><button id="parseBrief">✧ Analyse brief</button><button id="saveCampaign" class="ghost">Save campaign</button><button id="campaignDelete" class="warn">Delete campaign</button></div>
+  <div class="fields">
+    <div class="field"><label for="campaignDuration">Required duration</label><select id="campaignDuration"><option value="30-60">30–60 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
+    <div class="field"><label for="campaignPlatform">Publishing platform</label><select id="campaignPlatform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option><option>X</option></select></div>
+    <div class="field full"><label for="requiredTerms">Required words / hashtags (comma separated)</label><input id="requiredTerms" placeholder="#hashtag, required phrase"></div>
+    <div class="field full"><label for="prohibitedTerms">Prohibited words / topics (comma separated)</label><input id="prohibitedTerms" placeholder="spoilers, competitor names, banned topics"></div>
+    <div class="field full"><label for="campaignLogo">Campaign logo / overlay (optional)</label><input id="campaignLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
+  </div>
+  <label class="check"><input id="campaignEnabled" type="checkbox" checked> Apply this campaign to exports</label>
+  <div id="campaignStatus" class="status">Name the campaign, paste its brief and tap Save campaign.</div>
+  <div class="notice warning">Brief parsing is rule-based and runs locally. Review what it extracted. Pasted campaign text does not prove copyright permission. Logo files are not saved between sessions; re-add the logo when you reopen a campaign.</div>
+</section>
+<section class="panel" id="sourcePanel"><h2>Import video</h2>
   <div class="sourcebox">
     <b>Upload a video file</b>
     <p class="muted" style="font-size:12px;margin:4px 0 10px">Any common format: MP4, MOV, WebM, MKV, AVI, FLV, WMV, TS, 3GP, MPG and more. Formats browsers cannot play are converted to a preview copy automatically. Stream recordings (OBS, Twitch/YouTube VODs you own) work the same way.</p>
@@ -114,7 +175,7 @@ main>section{margin-bottom:16px}
     <div class="actions"><button id="previewLink">Preview / import link</button><button id="pasteLink" class="ghost">Paste</button><button id="openLink" class="ghost" disabled>Open original ↗</button></div>
     <div id="linkStatus" class="status">Platform pages (YouTube, Twitch, Vimeo, Kick) give a preview only. To clip them, upload the recording or use the live capture below. Direct video and HLS links are imported for clipping when the host allows browser access.</div>
     <div id="linkPreview" class="preview" hidden style="min-height:190px"></div>
-    <label class="check"><input id="importRights" type="checkbox"> I own this content or have permission to edit and republish it.</label>
+    <label class="check"><input id="importRights" type="checkbox"> I own this video or have permission to edit and publish it. (Required before importing links, recording or exporting.)</label>
   </div>
 
   <div class="sourcebox" style="margin-top:12px">
@@ -129,8 +190,7 @@ main>section{margin-bottom:16px}
   <div class="actions"><button id="clearBtn" class="ghost">Clear video</button></div>
   <div class="status" id="sourceStatus">Waiting for a video.</div>
 </section>
-
-<section class="panel" id="analysisPanel"><h2>② AI analysis · viral moments</h2>
+<section class="panel" id="analysisPanel"><h2>AI analysis · viral moments</h2>
   <p class="muted" style="font-size:12px;margin:-5px 0 8px">Whisper transcribes on your device. Moments are ranked by hook strength, emotion, pacing, audio energy (shouts, laughs, hype) and clean endings. Weak moments are never padded in.</p>
   <div class="fields">
     <div class="field"><label for="analysisLen">Clip length</label><select id="analysisLen"><option value="30-60">30–60 seconds</option><option value="15-30">15–30 seconds</option><option value="20-45">20–45 seconds</option><option value="45-60">45–60 seconds</option><option value="60-90">60–90 seconds</option></select></div>
@@ -144,18 +204,15 @@ main>section{margin-bottom:16px}
   <div class="progress" id="progress"><div id="bar"></div></div>
   <div id="transcriptBox" class="notice" hidden style="max-height:200px;overflow:auto;white-space:pre-wrap"></div>
 </section>
-
-<section class="panel" id="reviewPanel"><h2>③ Clip review</h2><p class="muted" style="font-size:12px;margin:-5px 0 8px">Highest viral score first. Select a moment to edit it.</p><div id="candidates"><div class="empty">Run AI analysis to find clip-worthy moments.</div></div><div class="notice">ClipForge prioritises quality over quantity and will not invent clips to hit a target count.</div></section>
-
-<section class="panel" id="trimPanel"><h2>④ Clip editor · trimming</h2>
+<section class="panel" id="reviewPanel"><h2>Clip review</h2><p class="muted" style="font-size:12px;margin:-5px 0 8px">Highest viral score first. Select a moment to edit it.</p><div id="candidates"><div class="empty">Run AI analysis to find clip-worthy moments.</div></div><div class="notice">ClipForge prioritises quality over quantity and will not invent clips to hit a target count.</div></section>
+<section class="panel" id="trimPanel"><h2>Clip editor · trimming</h2>
   <div class="fields"><div class="field"><label for="trimStart">Start (seconds)</label><input id="trimStart" type="number" min="0" step="0.1" value="0"></div><div class="field"><label for="trimEnd">End (seconds)</label><input id="trimEnd" type="number" min="0" step="0.1" value="30"></div></div>
   <div class="field" style="margin-top:10px"><label for="clipTitle">Hook / title overlay (optional)</label><input id="clipTitle" maxlength="90" placeholder="e.g. TRUST ME BRO gone wrong"></div>
   <label class="check"><input id="hookOverlay" type="checkbox" checked> Show the hook as a title at the top for the first 3 seconds</label>
   <div class="actions"><button id="applyTrim" class="ghost">Apply trim</button><button id="previewClip" class="ghost">▶ Preview clip</button><button id="removeClip" class="warn">Remove selected</button></div>
   <div id="trimStatus" class="status">Select a suggested moment to adjust it.</div>
 </section>
-
-<section class="panel" id="captionsPanel"><h2>⑤ Captions</h2>
+<section class="panel" id="captionsPanel"><h2>Captions</h2>
   <div class="fields">
     <div class="field"><label for="captionSize">Size</label><select id="captionSize"><option value="small">Small</option><option value="medium" selected>Medium</option><option value="large">Large</option></select></div>
     <div class="field"><label for="captionPosition">Position</label><select id="captionPosition"><option value="bottom">Bottom</option><option value="center">Middle</option><option value="top">Top</option></select></div>
@@ -166,27 +223,7 @@ main>section{margin-bottom:16px}
   <div class="small">Edit the caption text for the selected clip below. Fixes are used in exports.</div>
   <div id="cueEditor"><div class="empty">Select a clip to edit its captions.</div></div>
 </section>
-
-<section class="panel" id="campaignPanel"><h2>⑥ Campaign brief</h2>
-  <p class="muted" style="font-size:12px;margin:-5px 0 9px">Each campaign appears in the sidebar. Create one per client or brand, paste its rules once, and ClipForge applies them to every clip.</p>
-  <div class="profile-row"><select id="campaignSelect" aria-label="Choose campaign"><option value="">No campaign selected</option></select><button id="campaignNew" class="ghost">New</button><button id="campaignDelete" class="warn">Delete</button></div>
-  <div class="field" style="margin-top:10px"><label for="campaignName">Campaign name</label><input id="campaignName" maxlength="80" placeholder="e.g. Brand X summer launch"></div>
-  <div class="field" style="margin-top:10px"><label for="campaignBrief">Paste campaign instructions</label><textarea id="campaignBrief" rows="7" placeholder="Paste the full brief: allowed source, clip duration, platforms, logo, captions, hashtags, prohibited content, music rules, deadlines…"></textarea></div>
-  <div class="actions"><button id="parseBrief">✧ Analyse brief</button><button id="saveCampaign" class="ghost">Save campaign</button></div>
-  <div class="fields">
-    <div class="field"><label for="campaignDuration">Required duration</label><select id="campaignDuration"><option value="30-60">30–60 seconds</option><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></div>
-    <div class="field"><label for="campaignPlatform">Publishing platform</label><select id="campaignPlatform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>TikTok</option><option>X</option></select></div>
-    <div class="field full"><label for="requiredTerms">Required words / hashtags (comma separated)</label><input id="requiredTerms" placeholder="#hashtag, required phrase"></div>
-    <div class="field full"><label for="prohibitedTerms">Prohibited words / topics (comma separated)</label><input id="prohibitedTerms" placeholder="spoilers, competitor names, banned topics"></div>
-    <div class="field full"><label for="postCaption">Required post caption</label><textarea id="postCaption" rows="3" placeholder="Campaign caption and hashtags…"></textarea></div>
-    <div class="field full"><label for="campaignLogo">Campaign logo / overlay (optional)</label><input id="campaignLogo" type="file" accept="image/png,image/jpeg,image/webp"></div>
-  </div>
-  <label class="check"><input id="campaignEnabled" type="checkbox" checked> Apply this campaign to exports</label>
-  <div id="campaignStatus" class="status">No campaign yet. Tap “+ New” in the sidebar to add one.</div>
-  <div class="notice warning">Brief parsing is rule-based and runs locally. Review what it extracted. Pasted campaign text does not prove copyright permission. Logo files are not saved between sessions; re-add the logo when you reopen a campaign.</div>
-</section>
-
-<section class="panel" id="rightsPanel"><h2>⑦ Rights &amp; permissions</h2>
+<section class="panel" id="rightsPanel"><h2>Rights &amp; permissions</h2>
   <div class="field"><label for="rightsBasis">Rights basis</label><select id="rightsBasis"><option value="owned">I own this video</option><option value="licensed">Creator permission / campaign licence</option></select></div>
   <div id="rightsRecordWrap" class="field" hidden style="margin-top:10px"><label for="rightsRecord">Approved creator permission record</label><select id="rightsRecord"><option value="">Select a record</option></select></div>
   <label class="check"><input id="rightsConfirm" type="checkbox"> I have checked that my permission covers this source, platform, monetisation and third-party material.</label>
@@ -199,34 +236,34 @@ main>section{margin-bottom:16px}
   <button id="saveRights" class="ghost wide">Save permission record</button><div id="rightsList"></div>
   <div class="notice warning">Only mark permission as valid after checking the written terms. Permission may not cover music, guests, game publishers or other third-party material.</div>
 </section>
-
-<section class="panel" id="exportPanel"><h2>⑧ Export</h2>
+<section class="panel" id="exportPanel"><h2>Export</h2>
   <div class="fields">
     <div class="field"><label for="exportQuality">Quality</label><select id="exportQuality"><option value="1080">1080p (best quality)</option><option value="720">720p (balanced)</option><option value="480">480p (small, fastest)</option></select></div>
     <div class="field"><label for="exportRatio">Aspect ratio</label><select id="exportRatio"><option value="9:16">9:16 vertical</option><option value="1:1">1:1 square</option><option value="16:9">16:9 landscape</option></select></div>
   </div>
   <div class="setting"><div><b>Output size</b><small>Vertical MP4 (H.264 + AAC)</small></div><strong id="exportSize">1080 × 1920</strong></div>
   <button id="exportSelected" class="wide" disabled>↓ Export selected MP4</button>
-  <button id="exportAll" class="wide ghost" disabled>▦ Export all compliant clips (ZIP)</button>
-  <button id="copyCaption" class="wide ghost">Copy campaign caption</button>
+  <button id="exportAll" class="wide ghost" disabled>▦ Export all clips (ZIP)</button>
   <div id="exportStatus" class="status">Choose a video and analyse it to enable export.</div>
   <div class="notice">FFmpeg runs in your browser. The first export downloads the encoder. Speed depends on device memory; 1080p is slowest.</div>
 </section>
-
-<section class="panel" id="publishPanel"><h2>⑨ Post clips</h2>
+<section class="panel" id="publishPanel"><h2>Post clips</h2>
   <p class="muted" style="font-size:12px;margin:-5px 0 8px">Posts the selected clip (it is exported first if needed). Rights and campaign checks still apply.</p>
   <div class="split">
     <div class="field"><label for="postPrivacy">YouTube visibility</label><select id="postPrivacy"><option value="private">Private (safest)</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></div>
     <div class="field"><label for="postTitle">Post title</label><input id="postTitle" maxlength="100" placeholder="Defaults to the clip hook"></div>
   </div>
+  
+    <div class="field full"><label for="postCaption">Post caption / description</label><textarea id="postCaption" rows="3" placeholder="Caption and hashtags for this post…"></textarea></div>
+  <div class="actions"><button id="copyCaption" class="ghost">Copy caption</button></div>
   <div class="actions"><button id="postYoutube">▶ Upload to YouTube directly</button><button id="shareClip" class="ghost">Share… (phone share sheet)</button></div>
   <div class="small" style="margin-top:10px">TikTok, Instagram and X only accept posts from approved server-side apps, so a website cannot post for you. These buttons download the clip, copy the caption and open the platform’s upload page:</div>
   <div class="platform-row actions"><button class="ghost" data-open-platform="TikTok">TikTok</button><button class="ghost" data-open-platform="Instagram Reels">Instagram</button><button class="ghost" data-open-platform="X">X</button><button class="ghost" data-open-platform="YouTube Shorts">YouTube Studio</button></div>
   <div id="postStatus" class="status">Nothing posted yet.</div>
   <div class="notice warning">YouTube direct upload needs your Google OAuth Client ID (see Connected Channels) and the YouTube upload permission. Videos uploaded through a Google project that has not passed API verification are locked to private by YouTube.</div>
 </section>
-
-<section class="panel" id="channelsPanel"><h2>⑩ Connected channels</h2>
+</div>
+<section class="panel" id="channelsPanel" hidden><h2>Connected channels</h2>
   <div class="sourcebox"><b>Connect a YouTube channel</b>
   <p class="muted" style="font-size:12px;margin:4px 0 10px">Read-only access to your channel, uploads and your own live broadcasts for preview and metadata. It does not download YouTube video files.</p>
   <div class="notice warning" style="margin-top:0">Setup: enable YouTube Data API v3 in Google Cloud, create an OAuth Web client and add this site’s exact HTTPS origin to authorised JavaScript origins. A Client ID is an identifier, not a password. Access tokens stay in memory only.</div>
@@ -234,8 +271,7 @@ main>section{margin-bottom:16px}
   <div class="actions"><button id="connectYoutube">Connect YouTube channel</button><button id="disconnectYoutube" class="ghost" disabled>Disconnect</button><button id="loadYoutubeLibrary" class="ghost" disabled>Refresh videos &amp; live status</button></div>
   <div id="ytConnectionStatus" class="status">Not connected.</div><div id="ytChannelInfo" class="notice" hidden></div><div id="ytLiveList" style="margin-top:8px"></div><div id="ytVideoList" style="margin-top:8px"></div></div>
 </section>
-
-<section class="panel" id="settingsPanel"><h2>⑪ Settings</h2>
+<section class="panel" id="settingsPanel" hidden><h2>Settings</h2>
   <div class="fields">
     <div class="field"><label for="defQuality">Default export quality</label><select id="defQuality"><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option></select></div>
     <div class="field"><label for="defRatio">Default aspect ratio</label><select id="defRatio"><option value="9:16">9:16 vertical</option><option value="1:1">1:1 square</option><option value="16:9">16:9 landscape</option></select></div>
@@ -245,6 +281,7 @@ main>section{margin-bottom:16px}
 </section>
 <footer>ClipForge · Local-first clipping workflow · Respect copyright, campaign rules and platform terms.</footer>
 </main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <script type="module">
 import { classifySource, embedUrl, PLATFORM_LABEL, isImportable } from './src/native/platforms.js';
 import { validateVideoFile, validateMediaUrl, safeExtension, MIN_ANALYSIS_SECONDS } from './src/native/video-input.js';
@@ -253,6 +290,7 @@ import { findViralMoments, energyPerSecond, clamp } from './src/native/highlight
 import { buildCues, makeAss, makeSrt } from './src/native/captions.js';
 import { buildExportArgs, outputSize, normalizeQuality } from './src/native/export-settings.js';
 import { blankCampaign, normalizeCampaign, loadCampaigns, saveCampaigns, checkClip, durationRange, parseBrief, parseList } from './src/native/campaigns.js';
+import { interpret, HELP_TEXT, WORKFLOW_TEXT, SUGGESTIONS, nearestLengthPreset, nearestMaxClips } from './src/native/assistant.js';
 import { uploadToYouTube, buildYoutubeMetadata, canShareFile, manualPostSteps, PLATFORMS, YT_UPLOAD_SCOPE } from './src/native/publish.js';
 
 const $ = id => document.getElementById(id);
@@ -264,12 +302,93 @@ const store = (() => { try { localStorage.setItem('_t', '1'); localStorage.remov
 
 /* ------------------------------------------------------------------ state */
 let file = null, objectUrl = null, video = null, duration = 0, candidates = [], selected = -1, transcript = [], energy = [];
-let ffmpeg = null, whisperPipe = null, whisperModelId = '', logoFile = null, rights = [], busy = false, lastExport = null, mediaRecorder = null, captureStream = null;
+let ffmpeg = null, whisperPipe = null, whisperModelId = '', logoFile = null, rights = [], busy = false, lastExport = null, mediaRecorder = null, captureStream = null, pendingLimit = null;
 let camp = loadCampaigns(store);
 const RIGHTS_KEY = 'clipforge.rights.v2', SETTINGS_KEY = 'clipforge.settings.v1', YT_CLIENT_KEY = 'clipforge.ytclient';
 
-/* ---------------------------------------------------------------- sidebar */
-let setSidebarOpen = () => {};
+/* ------------------------------------------- workspaces, views and sidebar */
+const VIEWS = ['home', 'studio', 'channelsPanel', 'settingsPanel'];
+const QUICK_LINKS = [['sourcePanel', '▣', 'Import video'], ['analysisPanel', '✦', 'AI Analysis'], ['reviewPanel', '★', 'Clip Review'], ['trimPanel', '✂', 'Editor / Trimming'], ['captionsPanel', '▤', 'Captions'], ['exportPanel', '⇩', 'Export'], ['publishPanel', '➤', 'Post Clips']];
+const CAMPAIGN_LINKS = [['campaignPanel', '◈', 'Brief & Rules'], ['sourcePanel', '▣', 'Import video'], ['analysisPanel', '✦', 'AI Analysis'], ['reviewPanel', '★', 'Clip Review'], ['trimPanel', '✂', 'Editor / Trimming'], ['captionsPanel', '▤', 'Captions'], ['rightsPanel', '✓', 'Rights & Permissions'], ['exportPanel', '⇩', 'Export'], ['publishPanel', '➤', 'Post Clips']];
+const VALUE_IDS = ['analysisLen', 'maxClips', 'captionLang', 'whisperModel', 'trimStart', 'trimEnd', 'clipTitle', 'captionSize', 'captionPosition', 'exportQuality', 'exportRatio', 'postTitle', 'postPrivacy', 'postCaption', 'campaignName', 'campaignBrief', 'campaignDuration', 'campaignPlatform', 'requiredTerms', 'prohibitedTerms', 'rightsBasis', 'creatorName', 'evidenceUrl', 'sourceUrl'];
+const CHECK_IDS = ['hookOverlay', 'burnCaptions', 'captionUpper', 'alsoSrt', 'importRights', 'campaignEnabled', 'rightsConfirm', 'monetize'];
+const EMPTY_PREVIEW = '<div class="empty"><b>Your video preview appears here</b><small>Choose a video to begin.</small></div>';
+let view = 'home', wsKey = 'general', setSidebarOpen = () => {}, spy = null, UI_DEFAULTS = null, toastTimer = null;
+const wsStore = new Map();
+
+function toast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 5000); }
+function workspaceBusy() { return busy || mediaRecorder?.state === 'recording'; }
+const captureUi = () => ({ values: Object.fromEntries(VALUE_IDS.map(id => [id, $(id).value])), checks: Object.fromEntries(CHECK_IDS.map(id => [id, $(id).checked])) });
+function restoreUi(ui) { for (const id of VALUE_IDS) if (id in ui.values) $(id).value = ui.values[id]; for (const id of CHECK_IDS) if (id in ui.checks) $(id).checked = ui.checks[id]; }
+function snapshotWs() { return { file, objectUrl, video, duration, candidates, selected, transcript, energy, lastExport, logoFile, parsedBrief, ui: captureUi() }; }
+function applyWs(s) {
+  const fresh = !s, st = s || { file: null, objectUrl: null, video: null, duration: 0, candidates: [], selected: -1, transcript: [], energy: [], lastExport: null, logoFile: null, parsedBrief: '', ui: null };
+  ({ file, objectUrl, video, duration, candidates, selected, transcript, energy, lastExport, logoFile, parsedBrief } = st);
+  if (fresh) { restoreUi(UI_DEFAULTS); const c = activeCampaign(); if (c) fillCampaignForm(c); } else restoreUi(st.ui);
+  refreshExportSize();
+  if (video) $('preview').replaceChildren(video); else $('preview').innerHTML = EMPTY_PREVIEW;
+  $('durationMetric').textContent = video ? fmt(duration) : '—'; $('stateMetric').textContent = file ? 'Loaded' : 'Ready'; $('fileInput').value = '';
+  $('transcriptBox').hidden = !transcript.length; if (transcript.length) $('transcriptBox').textContent = 'TRANSCRIPT\n\n' + transcript.map(c => fmt(c.timestamp[0]) + '  ' + c.text).join('\n');
+  say('sourceStatus', file ? 'Video ready: ' + file.name : 'Waiting for a video.'); say('aiStatus', candidates.length ? `${candidates.length} viral moment${candidates.length === 1 ? '' : 's'} ready to review.` : 'AI models load only when you start analysis.');
+  say('exportStatus', file ? 'Review a clip, then export.' : 'Choose a video and analyse it to enable export.'); say('postStatus', 'Nothing posted yet.'); say('trimStatus', 'Select a suggested moment to adjust it.');
+  renderCandidates(); renderCues(); setBusy(false);
+}
+function applyMode() {
+  const c = activeCampaign(), isCamp = !!c;
+  $('campaignPanel').hidden = !isCamp; $('rightsPanel').hidden = !isCamp;
+  $('wsTitle').textContent = isCamp ? `Campaign: ${c.name}` : 'Quick Clip · general use';
+  $('wsHint').textContent = isCamp ? 'Campaign rules, logo and permission checks apply here only. This workspace keeps its own video and clips.' : 'Import, analyse, edit, caption, export and post. No campaign rules.';
+  $('exportAll').textContent = isCamp ? '▦ Export all compliant clips (ZIP)' : '▦ Export all clips (ZIP)';
+  refreshDash();
+}
+function openView(next, scrollId) {
+  view = next; VIEWS.forEach(id => { $(id).hidden = id !== next; });
+  renderSidebar(); refreshDash(); setSidebarOpen(false);
+  const target = scrollId ? document.getElementById(scrollId) : null;
+  if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); else window.scrollTo?.(0, 0);
+}
+function openWorkspace(key, panelId, stay = false) {
+  if (key !== wsKey) {
+    if (workspaceBusy()) { toast('Finish the current task (analysis, import, export or recording) before switching workspace.'); return false; }
+    video?.pause?.(); wsStore.set(wsKey, snapshotWs()); wsKey = key; applyWs(wsStore.get(key) || null);
+  }
+  applyMode();
+  if (stay) { renderSidebar(); refreshDash(); } else openView('studio', panelId || null);
+  return true;
+}
+function subLinks(container, links) {
+  container.replaceChildren(); const els = [];
+  for (const [id, ic, label] of links) {
+    const a = document.createElement('a'); a.className = 'cf-nav sub'; a.setAttribute('href', '#' + id); a.dataset.target = id;
+    const i = document.createElement('span'); i.className = 'ic'; i.textContent = ic; const n = document.createElement('span'); n.className = 'nm'; n.textContent = label; a.append(i, n);
+    a.addEventListener('click', () => { els.forEach(x => x.classList.toggle('active', x === a)); setSidebarOpen(false); }); container.append(a); els.push(a);
+  }
+  return els;
+}
+function renderSidebar() {
+  const inStudio = view === 'studio', quickOpen = inStudio && wsKey === 'general';
+  $('navHome').classList.toggle('active', view === 'home'); $('navQuick').classList.toggle('open', quickOpen); $('navChannels').classList.toggle('active', view === 'channelsPanel'); $('navSettings').classList.toggle('active', view === 'settingsPanel');
+  let subs = subLinks($('cfQuickSub'), quickOpen ? QUICK_LINKS : []);
+  const nav = $('cfCampaignNav'); nav.replaceChildren();
+  if (!camp.campaigns.length) { const p = document.createElement('div'); p.className = 'small'; p.style.padding = '2px 11px'; p.textContent = 'No campaigns yet. Tap “+ New”.'; nav.append(p); }
+  for (const c of camp.campaigns) {
+    const open = inStudio && wsKey === c.id, b = document.createElement('button'); b.type = 'button'; b.className = 'cf-nav' + (open ? ' open' : ''); b.dataset.campaignId = c.id;
+    const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = '◆'; const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c.name; b.append(ic, nm);
+    b.addEventListener('click', () => openWorkspace(c.id)); nav.append(b);
+    if (open) { const box = document.createElement('div'); box.className = 'cf-sub'; nav.append(box); subs = subLinks(box, CAMPAIGN_LINKS); }
+  }
+  observeSections(subs);
+}
+function observeSections(subs) {
+  spy?.disconnect?.(); spy = null;
+  if (!('IntersectionObserver' in window) || !subs.length) return;
+  const visible = new Map();
+  spy = new IntersectionObserver(entries => {
+    entries.forEach(en => en.isIntersecting ? visible.set(en.target.id, en.boundingClientRect.top) : visible.delete(en.target.id));
+    if (visible.size) { const id = [...visible.entries()].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0][0]; subs.forEach(a => a.classList.toggle('active', a.dataset.target === id)); }
+  }, { rootMargin: '-80px 0px -55% 0px', threshold: 0 });
+  subs.forEach(a => { const el = document.getElementById(a.dataset.target); if (el) spy.observe(el); });
+}
 (function initSidebar() {
   const sidebar = $('cfSidebar'), toggle = $('cfMenuToggle'), backdrop = $('cfBackdrop');
   const setOpen = open => { sidebar.classList.toggle('open', open); backdrop.classList.toggle('show', open); toggle.setAttribute('aria-expanded', String(open)); };
@@ -278,18 +397,12 @@ let setSidebarOpen = () => {};
   backdrop.addEventListener('click', () => setOpen(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
   window.addEventListener('resize', () => { if (window.innerWidth > 850) setOpen(false); });
-  const links = [...sidebar.querySelectorAll('a.cf-nav[href^="#"]')];
-  const setActive = id => links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
-  links.forEach(l => l.addEventListener('click', () => { setActive(l.getAttribute('href').slice(1)); setOpen(false); }));
-  const sections = links.map(l => document.getElementById(l.getAttribute('href').slice(1))).filter(Boolean);
-  if ('IntersectionObserver' in window) {
-    const visible = new Map();
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(en => en.isIntersecting ? visible.set(en.target.id, en.boundingClientRect.top) : visible.delete(en.target.id));
-      if (visible.size) setActive([...visible.entries()].sort((a, b) => Math.abs(a[1]) - Math.abs(b[1]))[0][0]);
-    }, { rootMargin: '-80px 0px -55% 0px', threshold: 0 });
-    sections.forEach(s => io.observe(s));
-  }
+  $('navHome').addEventListener('click', e => { e.preventDefault(); openView('home'); });
+  $('navChannels').addEventListener('click', e => { e.preventDefault(); openView('channelsPanel'); });
+  $('navSettings').addEventListener('click', e => { e.preventDefault(); openView('settingsPanel'); });
+  $('navQuick').addEventListener('click', () => openWorkspace('general'));
+  $('homeQuick').addEventListener('click', () => openWorkspace('general'));
+  $('wsHome').addEventListener('click', () => openView('home'));
 })();
 
 /* --------------------------------------------------------------- settings */
@@ -299,19 +412,19 @@ $('exportQuality').value = String(normalizeQuality(settings.quality));
 $('defQuality').value = $('exportQuality').value;
 if (['9:16', '1:1', '16:9'].includes(settings.ratio)) { $('exportRatio').value = settings.ratio; $('defRatio').value = settings.ratio; }
 $('saveSettings').onclick = () => { store.setItem(SETTINGS_KEY, JSON.stringify({ quality: $('defQuality').value, ratio: $('defRatio').value })); $('exportQuality').value = $('defQuality').value; $('exportRatio').value = $('defRatio').value; refreshDash(); say('settingsStatus', 'Defaults saved in this browser.'); };
-$('clearData').onclick = () => { if (!confirm('Delete saved campaigns, permission records and settings from this browser?')) return; ['clipforge.campaigns.v1', 'clipforge.campaigns.v2', RIGHTS_KEY, SETTINGS_KEY, YT_CLIENT_KEY].forEach(k => store.removeItem(k)); camp = { campaigns: [], activeId: null }; rights = []; renderRights(); renderCampaignNav(); fillCampaignForm(blankCampaign('')); say('settingsStatus', 'All saved data cleared.'); };
+$('clearData').onclick = () => { if (!confirm('Delete saved campaigns, permission records and settings from this browser?')) return; ['clipforge.campaigns.v1', 'clipforge.campaigns.v2', RIGHTS_KEY, SETTINGS_KEY, YT_CLIENT_KEY].forEach(k => store.removeItem(k)); camp = { campaigns: [], activeId: null }; rights = []; renderRights(); wsStore.clear(); if (wsKey !== 'general') { wsKey = 'general'; applyWs(null); applyMode(); } fillCampaignForm(blankCampaign('')); renderSidebar(); say('settingsStatus', 'All saved data cleared.'); };
 function refreshExportSize() { const { width, height } = outputSize($('exportRatio').value, $('exportQuality').value); $('exportSize').textContent = `${width} × ${height}`; }
 $('exportQuality').onchange = $('exportRatio').onchange = () => { refreshExportSize(); refreshDash(); };
 refreshExportSize();
 
 /* ------------------------------------------------------------- dashboard */
-function activeCampaign() { return camp.campaigns.find(c => c.id === camp.activeId) || null; }
+function activeCampaign() { return wsKey === 'general' ? null : camp.campaigns.find(c => c.id === wsKey) || null; }
 function refreshDash() {
+  $('dashWorkspace').textContent = activeCampaign()?.name || 'Quick Clip';
+  $('dashVideo').textContent = file ? file.name : 'None';
   $('dashClips').textContent = String(candidates.length);
-  $('dashCampaign').textContent = activeCampaign()?.name || 'None';
   $('dashQuality').textContent = $('exportQuality').value + 'p';
-  $('dashRights').textContent = validateRights() ? 'Ready' : 'Not checked';
-  $('campaignLenNote').hidden = !($('campaignEnabled').checked && activeCampaign());
+  $('campaignLenNote').hidden = !(activeCampaign() && $('campaignEnabled').checked);
 }
 
 /* ----------------------------------------------------------- video source */
@@ -372,12 +485,14 @@ async function makeProxy(f) {
   const data = await eng.readFile('proxy.mp4'); try { await eng.deleteFile('proxy.mp4'); } catch { /* ignore */ }
   return new Blob([data], { type: 'video/mp4' });
 }
-$('fileInput').addEventListener('change', e => { const f = e.target.files?.[0]; if (f) openFile(f); });
+$('fileInput').addEventListener('change', e => { const f = e.target.files?.[0]; if (f) loadFile(f); });
 const dz = $('dropzone');
 ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag'); }));
 ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('drag'); }));
-dz.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) openFile(f); });
+dz.addEventListener('drop', e => { const f = e.dataTransfer?.files?.[0]; if (f) loadFile(f); });
 $('clearBtn').onclick = clearVideo;
+
+async function loadFile(f) { const ok = await openFile(f); if (ok) runAfterLoad(); return ok; }
 
 /* ------------------------------------------------------------ link import */
 let linkInfo = null;
@@ -413,7 +528,7 @@ async function previewOrImportLink() {
       const blob = await r.blob(), name = decodeURIComponent(new URL(ok.url).pathname.split('/').pop() || 'recording.mp4');
       f = new File([blob], name, { type: blob.type || 'video/mp4' });
     }
-    if (await openFile(f)) say('linkStatus', 'Imported. Continue to AI Analysis.');
+    if (await loadFile(f)) say('linkStatus', 'Imported. Continue to AI Analysis.');
   } catch (e) {
     const hint = e instanceof HlsError ? '' : ' This usually means the host blocks browser access (CORS), needs sign-in, or is not a direct video file. Download the recording through the creator-approved method and upload the file instead.';
     say('linkStatus', 'Could not import: ' + (e.message || e) + hint);
@@ -438,7 +553,7 @@ $('startCapture').onclick = async () => {
       if (!chunks.length) { say('captureStatus', 'Nothing was recorded.'); return; }
       if (!captureStream.getAudioTracks().length) say('captureStatus', 'Recorded without audio, so speech analysis may find nothing. Next time tick “Share tab audio”.');
       else say('captureStatus', `Captured ${Math.round((Date.now() - started) / 1000)}s. Loading…`);
-      await openFile(new File(chunks, `live-capture-${Date.now()}.webm`, { type: 'video/webm' }));
+      await loadFile(new File(chunks, `live-capture-${Date.now()}.webm`, { type: 'video/webm' }));
     };
     captureStream.getVideoTracks()[0].addEventListener('ended', () => stopCapture());
     mediaRecorder.start(1000); $('startCapture').disabled = true; $('stopCapture').disabled = false;
@@ -459,12 +574,20 @@ async function loadWhisper() {
 async function loadFFmpeg() {
   if (ffmpeg) return ffmpeg;
   say('exportStatus', 'Loading FFmpeg video engine…');
-  const { FFmpeg } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js');
+  const FF = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm';
+  const { FFmpeg } = await import(FF + '/index.js');
   const { toBlobURL } = await import('https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/esm/index.js');
+  // Browsers refuse to start a Worker from another origin (the CDN), so the worker is fetched
+  // and re-created as same-origin blob: URLs. Its two relative imports are blob-ified too.
+  const text = async (f) => { const r = await fetch(FF + '/' + f); if (!r.ok) throw new Error('Could not download FFmpeg engine file ' + f); return r.text(); };
+  const blob = (code) => URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+  const [workerSrc, constSrc, errorsSrc] = await Promise.all([text('worker.js'), text('const.js'), text('errors.js')]);
+  const classWorkerURL = blob(workerSrc.replace(/(['"])\.\/const\.js\1/g, () => '"' + blob(constSrc) + '"').replace(/(['"])\.\/errors\.js\1/g, () => '"' + blob(errorsSrc) + '"'));
   const eng = new FFmpeg();
   eng.on('progress', p => { $('progress').style.display = 'block'; $('bar').style.width = Math.round(clamp(p.progress || 0, 0, 1) * 100) + '%'; });
-  const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd';
-  await eng.load({ coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'), wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm') });
+  // Module worker => use the ESM build of the core (the UMD core only works in classic workers).
+  const base = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/esm';
+  await eng.load({ classWorkerURL, coreURL: await toBlobURL(base + '/ffmpeg-core.js', 'text/javascript'), wasmURL: await toBlobURL(base + '/ffmpeg-core.wasm', 'application/wasm') });
   ffmpeg = eng; return ffmpeg;
 }
 const FONT_URLS = ['https://cdn.jsdelivr.net/gh/ffmpegwasm/testdata@master/arial.ttf', 'https://raw.githubusercontent.com/ffmpegwasm/testdata/master/arial.ttf'];
@@ -513,6 +636,7 @@ $('analyzeBtn').onclick = async () => {
     $('transcriptBox').hidden = !transcript.length;
     $('transcriptBox').textContent = 'TRANSCRIPT\n\n' + transcript.map(c => fmt(c.timestamp[0]) + '  ' + c.text).join('\n');
     candidates = findViralMoments(transcript, duration, { minLen, maxLen, maxClips: Number($('maxClips').value), energy }).map(c => ({ ...c, title: hookFrom(c.quote) }));
+    if (pendingLimit) { candidates = candidates.slice(0, pendingLimit); pendingLimit = null; }
     selected = -1; renderCandidates(); $('stateMetric').textContent = 'Ready';
     if (!transcript.length) say('aiStatus', candidates.length ? `No speech detected. Found ${candidates.length} high-energy moments from the audio.` : 'No speech detected and no standout audio moments. Try a video with clear speech or sound.');
     else say('aiStatus', candidates.length ? `Analysis complete: ${candidates.length} viral moment${candidates.length === 1 ? '' : 's'} found.` : `Transcribed, but no moment between ${minLen} and ${maxLen}s was strong enough. Try a wider clip length.`);
@@ -593,38 +717,26 @@ function fillCampaignForm(c) {
   refreshDash();
 }
 function persistCampaigns() { try { saveCampaigns(store, camp); } catch { say('campaignStatus', 'Could not save campaigns in this browser (storage blocked).'); } }
-function renderCampaignNav() {
-  const nav = $('cfCampaignNav'); nav.replaceChildren();
-  if (!camp.campaigns.length) { const p = document.createElement('div'); p.className = 'small'; p.style.padding = '2px 11px'; p.textContent = 'No campaigns yet. Tap “+ New”.'; nav.append(p); }
-  camp.campaigns.forEach(c => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'cf-nav' + (c.id === camp.activeId ? ' active' : ''); b.dataset.campaignId = c.id;
-    const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = '◆'; const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = c.name;
-    b.append(ic, nm); b.addEventListener('click', () => { activateCampaign(c.id); document.getElementById('campaignPanel').scrollIntoView({ behavior: 'smooth' }); setSidebarOpen(false); }); nav.append(b);
-  });
-  const sel = $('campaignSelect'); sel.innerHTML = '<option value="">No campaign selected</option>' + camp.campaigns.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join(''); sel.value = camp.activeId || '';
+function newCampaign(name, stay = false) {
+  if (workspaceBusy()) { toast('Finish the current task before creating a campaign.'); return null; }
+  const c = blankCampaign(name || `Campaign ${camp.campaigns.length + 1}`); camp.campaigns.push(c); camp.activeId = c.id; persistCampaigns();
+  openWorkspace(c.id, 'campaignPanel', stay);
+  say('campaignStatus', name ? `Campaign “${c.name}” created. Paste its brief, then tap Save campaign.` : 'New campaign created. Name it, paste its brief, then tap Save campaign.');
+  if (!name && !stay) { $('campaignName').focus(); $('campaignName').select(); }
+  return c;
 }
-function activateCampaign(id) {
-  const c = camp.campaigns.find(x => x.id === id); camp.activeId = c ? c.id : null; persistCampaigns();
-  fillCampaignForm(c || blankCampaign('')); renderCampaignNav();
-  say('campaignStatus', c ? `Campaign “${c.name}” is active. Its rules apply to analysis length and exports. Re-add its logo if it needs one.` : 'No campaign selected.');
-}
-function newCampaign() {
-  const c = blankCampaign(`Campaign ${camp.campaigns.length + 1}`); camp.campaigns.push(c); camp.activeId = c.id; persistCampaigns(); logoFile = null;
-  fillCampaignForm(c); renderCampaignNav(); document.getElementById('campaignPanel').scrollIntoView({ behavior: 'smooth' }); $('campaignName').focus(); $('campaignName').select();
-  say('campaignStatus', 'New campaign created. Name it, paste its brief, then tap Save campaign.');
-}
-$('cfNewCampaign').onclick = newCampaign; $('campaignNew').onclick = newCampaign;
-$('campaignSelect').onchange = () => activateCampaign($('campaignSelect').value);
+$('cfNewCampaign').onclick = () => newCampaign(); $('homeCampaign').onclick = () => newCampaign();
 $('saveCampaign').onclick = () => {
+  if (!activeCampaign()) { say('campaignStatus', 'Open a campaign first.'); return; }
   const c = campaignFromForm(); if (!c.name.trim()) { say('campaignStatus', 'Give the campaign a name.'); return; }
   const i = camp.campaigns.findIndex(x => x.id === c.id); if (i >= 0) camp.campaigns[i] = c; else camp.campaigns.push(c);
-  camp.activeId = c.id; persistCampaigns(); renderCampaignNav(); refreshDash(); say('campaignStatus', `Campaign “${c.name}” saved in this browser.`);
+  camp.activeId = c.id; persistCampaigns(); applyMode(); renderSidebar(); say('campaignStatus', `Campaign “${c.name}” saved in this browser.`);
 };
 $('campaignDelete').onclick = () => {
-  const c = activeCampaign(); if (!c) { say('campaignStatus', 'No campaign selected.'); return; }
-  if (!confirm(`Delete campaign “${c.name}”?`)) return;
+  const c = activeCampaign(); if (!c) { say('campaignStatus', 'Open a campaign first.'); return; }
+  if (!confirm(`Delete campaign “${c.name}”? Its video and clips in this session are discarded.`)) return;
   camp.campaigns = camp.campaigns.filter(x => x.id !== c.id); camp.activeId = camp.campaigns[0]?.id || null; persistCampaigns();
-  fillCampaignForm(activeCampaign() || blankCampaign('')); renderCampaignNav(); say('campaignStatus', 'Campaign deleted.');
+  wsStore.delete(c.id); wsKey = 'general'; applyWs(wsStore.get('general') || null); applyMode(); openView('home'); toast(`Campaign “${c.name}” deleted.`);
 };
 function parseCampaignUI() {
   const t = $('campaignBrief').value; if (!t.trim()) { say('campaignStatus', 'Paste the campaign instructions first.'); return false; }
@@ -640,9 +752,9 @@ function parseCampaignUI() {
 $('parseBrief').onclick = parseCampaignUI;
 $('campaignBrief').addEventListener('input', () => { parsedBrief = ''; });
 $('campaignLogo').onchange = e => { logoFile = e.target.files?.[0] || null; say('campaignStatus', logoFile ? 'Campaign logo loaded. It is added to the top-right of exports.' : 'No campaign logo selected.'); };
-$('campaignEnabled').onchange = () => { setBusy(busy); refreshDash(); say('campaignStatus', $('campaignEnabled').checked ? 'Campaign rules will be applied to exports.' : 'Campaign rules disabled; the general rights check still applies.'); };
+$('campaignEnabled').onchange = () => { setBusy(busy); refreshDash(); say('campaignStatus', $('campaignEnabled').checked ? 'Campaign rules will be applied to exports.' : 'Campaign rules disabled; the rights check still applies.'); };
 const checkCampaign = c => activeCampaign() ? checkClip(campaignFromForm(), { start: c.start, end: c.end, quote: c.quote, title: c.title || '' }, { hasLogo: !!logoFile }) : { ok: true, issues: [] };
-$('copyCaption').onclick = async () => { try { await navigator.clipboard.writeText($('postCaption').value); say('exportStatus', 'Campaign caption copied.'); } catch { say('exportStatus', 'Clipboard unavailable. Select and copy the caption manually.'); } };
+$('copyCaption').onclick = async () => { try { await navigator.clipboard.writeText($('postCaption').value); say('postStatus', 'Caption copied.'); } catch { say('postStatus', 'Clipboard unavailable. Select and copy the caption manually.'); } };
 
 /* ----------------------------------------------------------------- rights */
 function loadRights() { try { rights = JSON.parse(store.getItem(RIGHTS_KEY) || '[]'); if (!Array.isArray(rights)) rights = []; } catch { rights = []; } renderRights(); }
@@ -665,6 +777,7 @@ $('saveRights').onclick = () => {
 $('rightsBasis').onchange = () => { $('rightsRecordWrap').hidden = $('rightsBasis').value !== 'licensed'; refreshDash(); };
 ['rightsRecord', 'rightsConfirm', 'monetize'].forEach(id => $(id).addEventListener('change', refreshDash));
 function validateRights() {
+  if (!activeCampaign()) return $('importRights').checked; // Quick Clip: one simple confirmation
   const owned = $('rightsBasis').value === 'owned', r = rights[Number($('rightsRecord').value)], platform = $('campaignPlatform').value;
   const valid = owned || !!(r && r.status === 'approved' && r.platforms.includes(platform) && (!$('monetize').checked || r.monetize));
   return valid && $('rightsConfirm').checked;
@@ -673,8 +786,8 @@ function validateRights() {
 /* ----------------------------------------------------------------- export */
 function preflight() {
   if (!file) { say('exportStatus', 'Choose a video first.'); return false; }
-  if (!validateRights()) { say('exportStatus', 'Rights check incomplete. Verify permission, platform scope and monetisation (see Rights & Permissions).'); return false; }
-  if ($('campaignEnabled').checked && activeCampaign() && $('campaignBrief').value.trim() && parsedBrief !== $('campaignBrief').value && !parseCampaignUI()) return false;
+  if (!validateRights()) { say('exportStatus', activeCampaign() ? 'Rights check incomplete. Verify permission, platform scope and monetisation (see Rights & Permissions).' : 'Tick “I own this video or have permission to edit and publish it” in Import video first.'); return false; }
+  if (activeCampaign() && $('campaignEnabled').checked && $('campaignBrief').value.trim() && parsedBrief !== $('campaignBrief').value && !parseCampaignUI()) return false;
   return true;
 }
 async function dropSource(eng, ext) { try { await eng.deleteFile(SOURCE_NAME(ext)); } catch { /* already gone */ } }
@@ -767,12 +880,13 @@ $('shareClip').onclick = async () => {
   try { await navigator.share({ files: [f], title: $('postTitle').value.trim() || candidates[selected].title || 'ClipForge clip', text: postCaption() }); say('postStatus', 'Shared. Choose TikTok, Instagram, X or another app in the share sheet.'); }
   catch (e) { say('postStatus', e?.name === 'AbortError' ? 'Share cancelled.' : 'Share failed: ' + (e.message || e)); }
 };
-document.querySelectorAll('[data-open-platform]').forEach(btn => btn.addEventListener('click', async () => {
-  if (busy) return; const platform = btn.dataset.openPlatform, spec = PLATFORMS[platform]; const clip = await postableClip(); if (!clip) return;
+async function openPlatform(platform) {
+  if (busy) return; const spec = PLATFORMS[platform]; const clip = await postableClip(); if (!clip) return;
   download(clip.blob, clip.name + '.mp4'); let copied = false; try { await navigator.clipboard.writeText(postCaption()); copied = true; } catch { /* clipboard blocked */ }
   const w = window.open(spec.uploadPage, '_blank', 'noopener,noreferrer');
   say('postStatus', `${manualPostSteps(platform)} Clip downloaded${copied ? ', caption copied' : ''}.${w ? '' : ' Your browser blocked the new tab; open ' + spec.uploadPage + ' yourself.'}`);
-}));
+}
+document.querySelectorAll('[data-open-platform]').forEach(btn => btn.addEventListener('click', () => openPlatform(btn.dataset.openPlatform)));
 
 /* --------------------------------------------------- YouTube channel (read-only) */
 let ytAccessToken = null, ytChannel = null;
@@ -801,12 +915,58 @@ async function loadYoutubeLibrary() {
 $('connectYoutube').onclick = connectYoutube; $('loadYoutubeLibrary').onclick = loadYoutubeLibrary;
 $('disconnectYoutube').onclick = () => { if (ytAccessToken && window.google?.accounts?.oauth2) google.accounts.oauth2.revoke(ytAccessToken, () => {}); ytAccessToken = null; ytChannel = null; ytUpload = { token: null, at: 0 }; $('disconnectYoutube').disabled = true; $('loadYoutubeLibrary').disabled = true; $('ytChannelInfo').hidden = true; $('ytVideoList').replaceChildren(); $('ytLiveList').replaceChildren(); ytStatus('Disconnected. Access tokens cleared from this page.'); };
 
-/* -------------------------------------------------------------------- init */
-$('ytClientId').value = store.getItem(YT_CLIENT_KEY) || '';
-['analysisLen'].forEach(id => $(id).addEventListener('change', () => setBusy(busy)));
-$('campaignDuration').addEventListener('change', () => setBusy(busy));
-loadRights(); $('rightsBasis').onchange(); renderCampaignNav();
-{ const a = activeCampaign(); if (a) fillCampaignForm(a); }
-renderCues(); refreshDash();
-</script>
-</body></html>
+/* ------------------------------------------------------------ assistant chat */
+let afterLoad = [], chatRunning = false;
+const NO_VIDEO = 'No video is loaded in this workspace yet. Say “upload video” or paste a link.';
+const NO_CLIPS = 'There are no clips yet. Say “find 5 viral clips” first.';
+const ok = text => ({ ok: true, text }), no = text => ({ ok: false, text });
+const WORKING = { analyze: 'Analysing the video… the first run downloads the AI model, so it can take a minute.', export: 'Exporting… keep this tab open.', post: 'Posting…', importLink: 'Checking the link…', capture: 'Starting capture…' };
+const QUIET = ['help', 'workflow', 'greet', 'thanks', 'status', 'goHome', 'goTo'];
+function chatAdd(role, text) {
+  const row = document.createElement('div'); row.className = 'msg ' + role;
+  const b = document.createElement('div'); b.className = 'bubble'; b.textContent = text; row.append(b);
+  const log = $('chatLog'); log.append(row); log.scrollTop = log.scrollHeight; return b;
+}
+function chatAction(label, fn) {
+  const row = document.createElement('div'); row.className = 'msg bot'; const b = document.createElement('button'); b.className = 'ghost'; b.textContent = label; b.onclick = fn; row.append(b);
+  const log = $('chatLog'); log.append(row); log.scrollTop = log.scrollHeight;
+}
+const wsLabel = () => activeCampaign() ? `campaign “${activeCampaign().name}”` : 'Quick Clip';
+const clipList = () => candidates.map((c, i) => `${i + 1}) ${fmt(c.start)}–${fmt(c.end)}  🔥${c.viral}  ${c.reason}`).join('\n');
+function statusText() {
+  const c = activeCampaign();
+  const lines = [`Workspace: ${c ? 'campaign “' + c.name + '”' : 'Quick Clip (general)'}`, file ? `Video: ${file.name} (${fmt(duration)})` : 'Video: none loaded', `Clips: ${candidates.length}${selected >= 0 ? ` (clip ${selected + 1} selected)` : ''}`, `Export: ${$('exportQuality').value}p, ${$('exportRatio').value}, captions ${$('burnCaptions').checked ? 'burned in' : 'off'}`, `Permission box: ${$('importRights').checked ? 'ticked' : 'not ticked yet (needed to import links or export)'}`];
+  if (c) lines.push(`Campaign rules: ${$('campaignEnabled').checked ? 'applied' : 'off'}`);
+  return lines.join('\n');
+}
+const pickIndex = step => step.index ? step.index - 1 : (selected >= 0 ? selected : 0);
+function applySettings(s) {
+  const notes = [];
+  if (s.quality) { $('exportQuality').value = String(s.quality); notes.push(`${s.quality}p`); }
+  if (s.ratio) { $('exportRatio').value = s.ratio; notes.push(s.ratio); }
+  if (s.quality || s.ratio) { refreshExportSize(); refreshDash(); }
+  if (s.burn !== undefined) { $('burnCaptions').checked = s.burn; notes.push(s.burn ? 'captions burned in' : 'captions off'); }
+  if (s.captionSize) { $('captionSize').value = s.captionSize; notes.push(`${s.captionSize} captions`); }
+  if (s.captionPosition) { $('captionPosition').value = s.captionPosition; notes.push(`captions ${s.captionPosition}`); }
+  if (s.uppercase !== undefined) { $('captionUpper').checked = s.uppercase; notes.push(s.uppercase ? 'uppercase captions' : 'normal-case captions'); }
+  if (s.srt !== undefined) { $('alsoSrt').checked = s.srt; notes.push(s.srt ? 'also an .srt file' : 'no .srt file'); }
+  if (s.hookOverlay !== undefined) { $('hookOverlay').checked = s.hookOverlay; notes.push(s.hookOverlay ? 'hook title on' : 'hook title off'); }
+  if (s.privacy) { $('postPrivacy').value = s.privacy; notes.push(`YouTube ${s.privacy}`); }
+  if (notes.length) lastExport = null;
+  return notes;
+}
+const findCampaign = name => {
+  const q = String(name || '').trim().toLowerCase(), list = camp.campaigns;
+  if (!q) return list.length === 1 ? list[0] : null;
+  return list.find(x => x.name.toLowerCase() === q) || list.find(x => x.name.toLowerCase().includes(q) || q.includes(x.name.toLowerCase())) || null;
+};
+async function runStep(step) {
+  const stay = view === 'home';
+  switch (step.intent) {
+    case 'help': return ok(HELP_TEXT);
+    case 'workflow': return ok(WORKFLOW_TEXT);
+    case 'greet': return ok('Hi! Tell me what to do, for example “upload video, find 5 clips, export the best one at 720p”. Say “help” to see everything I can do.');
+    case 'thanks': return ok('Anytime. What would you like to do next?');
+    case 'status': return ok(statusText());
+    case 'goHome': openView('home'); return ok('You are on Home.');
+    case 'openQuick': return openWorkspace('general', null, stay) ? ok('Quick Clip is open: general clipping with no campaign rules.') : no('I can’t switch workspace while a task is runni
