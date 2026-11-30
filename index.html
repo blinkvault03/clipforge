@@ -414,7 +414,7 @@ function subLinks(container, links) {
 }
 function renderSidebar() {
   const inStudio = view === 'studio', quickOpen = inStudio && wsKey === 'general';
-  $('navHome').classList.toggle('active', view === 'home'); $('navQuick').classList.toggle('open', quickOpen); $('navChannels').classList.toggle('active', view === 'channelsPanel'); $('navSettings').classList.toggle('active', view === 'settingsPanel');
+const VIEWS = ['home', 'studio', 'campaignsPanel', 'channelsPanel', 'settingsPanel'];
   let subs = subLinks($('cfQuickSub'), quickOpen ? QUICK_LINKS : []);
   const nav = $('cfCampaignNav'); nav.replaceChildren();
   if (!camp.campaigns.length) { const p = document.createElement('div'); p.className = 'small'; p.style.padding = '2px 11px'; p.textContent = 'No campaigns yet. Tap “+ New”.'; nav.append(p); }
