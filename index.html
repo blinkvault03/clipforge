@@ -283,6 +283,23 @@ main>section{margin-bottom:16px}
   <div class="notice warning">YouTube direct upload needs your Google OAuth Client ID (see Connected Channels) and the YouTube upload permission. Videos uploaded through a Google project that has not passed API verification are locked to private by YouTube.</div>
 </section>
 </div>
+ <section class="panel" id="campaignsPanel" hidden>
+  <div class="eyebrow">CAMPAIGN MANAGEMENT</div>
+  <h2 style="font-size:24px;margin:5px 0">Campaign Studio</h2>
+  <p class="muted" style="margin:0">Create and manage separate campaign workspaces. Each campaign keeps its own brief, video, clips, export settings and rights checklist.</p>
+  <div class="actions" style="margin:14px 0">
+    <button id="campaignStudioNew" type="button">+ Create campaign</button>
+  </div>
+  <div class="dash-grid">
+    <div class="metric"><b id="campaignStudioCount">0</b><span>Saved campaigns</span></div>
+    <div class="metric"><b>Separate</b><span>Campaign workspaces</span></div>
+    <div class="metric"><b>Local</b><span>Browser storage</span></div>
+    <div class="metric"><b>Review</b><span>Permission required</span></div>
+  </div>
+  <h2 style="margin:20px 0 8px">Your campaigns</h2>
+  <div id="campaignStudioList" class="campaign-list"></div>
+  <div class="notice warning">Campaign Studio organises your briefs and checks. It cannot prove copyright ownership, verify external campaign audience requirements or submit clips to third-party campaign portals automatically.</div>
+</section>
 <section class="panel" id="channelsPanel" hidden><h2>Connected channels</h2>
   <div class="sourcebox"><b>Connect a YouTube channel</b>
   <p class="muted" style="font-size:12px;margin:4px 0 10px">Read-only access to your channel, uploads and your own live broadcasts for preview and metadata. It does not download YouTube video files.</p>
