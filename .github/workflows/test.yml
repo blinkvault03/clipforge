@@ -1,3 +1,4 @@
+
 name: ClipForge Automated Tests
 
 on:
@@ -5,10 +6,12 @@ on:
     branches:
       - main
       - v6.5-native-engine
+      - v6.7-dedicated-workspaces
   pull_request:
     branches:
       - main
       - v6.5-native-engine
+      - v6.7-dedicated-workspaces
   workflow_dispatch:
 
 permissions:
@@ -28,7 +31,7 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install FFmpeg (for real export tests)
+      - name: Install FFmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
 
       - name: Run automated tests
