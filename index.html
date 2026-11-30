@@ -27,8 +27,18 @@ main>*{max-width:1000px;margin-left:auto;margin-right:auto}
 .panel,section[id]{scroll-margin-top:84px}
 main>section{margin-bottom:16px}
 .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}
-.step{display:block;text-decoration:none;color:inherit;background:#0a1423;border:1px solid #263751;border-radius:10px;padding:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px}.step{display:block;text-decoration:none;color:inherit;background:#0a1423;border:1px solid #263751;border-radius:10px;padding:10px}
+ .step{font:inherit;text-align:left;cursor:pointer;width:100%}
+.step b{color:#edf4ff}
+.step small{display:block;line-height:1.4;margin-top:4px}
+.campaign-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
+.campaign-card{background:#0a1423;border:1px solid #2c405d;border-radius:12px;padding:13px;min-width:0}
+.campaign-card h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}
+.campaign-card p{font-size:11px;color:var(--muted);margin:5px 0;overflow-wrap:anywhere}
+.campaign-card .actions{margin-top:10px}
+.campaign-card .actions button{flex:1}
+.campaign-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.campaign-meta span{font-size:10px;padding:3px 7px;border-radius:20px;background:#263247;color:#c6d3e7}
 .step:hover{border-color:#62e7cc}.step b{display:block;font-size:12px}.step small{color:var(--muted);font-size:11px}
 .tabs-note{border-left:3px solid #62e7cc;padding:6px 10px;background:#0a1423;border-radius:0 8px 8px 0;font-size:11px;color:#b8c7dd;margin-top:10px}
 .dropzone{border:2px dashed #405675;border-radius:12px;padding:18px;text-align:center;color:#9aabc5;transition:.15s}
