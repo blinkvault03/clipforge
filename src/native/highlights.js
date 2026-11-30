@@ -46,12 +46,8 @@ export function scoreText(text, spanSeconds = 0) {
   const w = words(t);
   const reasons = [];
   if (!w.length || FILLER_ONLY.test(t)) {
-    return {
-      hook: 0, emotion: 0, punch: 0, pace: 0,
-      specificity: 0, contrast: 0, payoff: 0, fillerPenalty: 0,
-      completion: 0, reasons
-    };
-  }
+  return { hook: 0, emotion: 0, punch: 0, pace: 0, reasons };
+}
 
   const openingText = t.slice(0, 180);
   const hookHits = countMatches(openingText, HOOK_WORDS);
