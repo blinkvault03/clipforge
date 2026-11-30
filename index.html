@@ -146,6 +146,25 @@ main>section{margin-bottom:16px}
 </section>
 <div id="studio" hidden>
 <section class="ws-banner" id="wsBanner"><div><b id="wsTitle">Quick Clip · general use</b><span id="wsHint"></span></div><button id="wsHome" class="ghost" type="button">⌂ Home</button></section>
+<section class="panel" id="quickOverview">
+  <div class="eyebrow">QUICK CLIP WORKSPACE</div>
+  <h2 style="font-size:22px;margin:5px 0">Your everyday clipping desk</h2>
+  <p class="muted" style="margin:0">Import a video, let the local AI detector find promising moments, then review, edit, caption and export. Campaign rules are not applied here.</p>
+  <div class="dash-grid">
+    <div class="metric"><b id="quickOverviewVideo">No video</b><span>Current source</span></div>
+    <div class="metric"><b id="quickOverviewDuration">—</b><span>Video duration</span></div>
+    <div class="metric"><b id="quickOverviewClips">0</b><span>Clips detected</span></div>
+    <div class="metric"><b id="quickOverviewQuality">1080p</b><span>Export quality</span></div>
+  </div>
+  <h2 style="margin:18px 0 8px">Continue your workflow</h2>
+  <div class="steps">
+    <button class="step" type="button" id="quickGoImport"><b>1. Import video</b><small>Upload a recording or use an authorised direct video link.</small></button>
+    <button class="step" type="button" id="quickGoAnalysis"><b>2. Find highlights</b><small>Transcribe and rank potential viral moments.</small></button>
+    <button class="step" type="button" id="quickGoReview"><b>3. Review clips</b><small>Choose the strongest moments and adjust them.</small></button>
+    <button class="step" type="button" id="quickGoExport"><b>4. Export</b><small>Choose format, captions and quality.</small></button>
+  </div>
+  <div class="tabs-note">Tip: your Quick Clip video, transcript and clip selections stay separate from every campaign workspace.</div>
+</section> 
 <section class="panel" id="campaignPanel"><h2>Campaign brief &amp; rules</h2>
   <p class="muted" style="font-size:12px;margin:-5px 0 9px">These rules apply only inside this campaign. Paste the brief once and ClipForge enforces clip length, hashtags, banned terms, platform and logo on every clip you make here.</p>
   <div class="field" style="margin-top:10px"><label for="campaignName">Campaign name</label><input id="campaignName" maxlength="80" placeholder="e.g. Brand X summer launch"></div>
