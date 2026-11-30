@@ -33,7 +33,7 @@ test("the page has no backend/provider controls and makes no requests to a clipp
 });
 test("native engine pieces are present and wired into the page", () => {
   const html = readFileSync(join(root, "index.html"), "utf8");
-  for (const m of ["highlights", "captions", "export-settings", "campaigns", "publish", "platforms", "video-input", "hls"]) { assert.ok(existsSync(join(root, "src/native", m + ".js")), m); assert.ok(html.includes(`./src/native/${m}.js`), `${m} not imported by the page`); }
+  for (const m of ["highlights", "captions", "export-settings", "campaigns", "publish", "platforms", "video-input", "hls", "assistant"]) { assert.ok(existsSync(join(root, "src/native", m + ".js")), m); assert.ok(html.includes(`./src/native/${m}.js`), `${m} not imported by the page`); }
   for (const lib of ["@huggingface/transformers", "@ffmpeg/ffmpeg", "@ffmpeg/core"]) assert.ok(html.includes(lib), lib);
 });
 test("CI runs on pushes and pull requests to both the working branch and main, with Node 22", () => {
